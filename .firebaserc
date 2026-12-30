@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "tend-habit-dev-max",
+    "dev": "tend-habit-dev-max",
+    "live": "tend-habit-prod-max"
+  }
+}

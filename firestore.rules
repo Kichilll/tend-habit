@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // User document and nested subcollections (habits, entries, groups, schedules, reminders)
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      match /{allSubcollections=**} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Shared document access
+    match /shares/{shareId} {
+      allow create: if request.auth != null && request.resource.data.ownerUserId == request.auth.uid;
+      allow read, update, delete: if request.auth != null &&
+        (resource.data.ownerUserId == request.auth.uid || resource.data.sharedWithUserId == request.auth.uid);
+    }
+  }
+}
